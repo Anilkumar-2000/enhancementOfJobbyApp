@@ -5,11 +5,11 @@
     /*border: 2px solid red;*/
   }
 
-  .profile-bg-container-desktop-view {
+  /* .profile-bg-container-desktop-view {
     display: none;
-  }
+  } */
 
-  .profile-bg-container-mobile-view {
+  .profile-bg-container {
     background-image: url('https://assets.ccbp.in/frontend/react-js/profile-bg.png');
     background-size: cover;
     border-radius: 10px;
@@ -130,7 +130,7 @@
     margin-right: 10px;
   }
 
-  .profile-bg-container-desktop-view {
+  .profile-bg-container {
     background-image: url('https://assets.ccbp.in/frontend/react-js/profile-bg.png');
     background-size: cover;
     border-radius: 20px;

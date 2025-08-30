@@ -9,6 +9,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* So it stays above other content */
   }
 
   .nav-logo {
@@ -51,6 +54,9 @@
     align-items: center;
     justify-content: space-between;
     padding: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* So it stays above other content */
   }
 
   .nav-logo {

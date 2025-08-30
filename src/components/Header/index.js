@@ -18,54 +18,59 @@ const Header = props => {
     <>
       <nav className="nav-container-mobile-view">
         <Link to="/">
-          <img
-            alt="website-logo"
-            className="nav-logo"
-            src="https://assets.ccbp.in/frontend/react-js/logo-img.png"
-          />
+          <li>
+            <img
+              alt="website logo"
+              className="nav-logo"
+              src="https://assets.ccbp.in/frontend/react-js/logo-img.png"
+            />
+          </li>
         </Link>
 
-        <div className="nav-icons-container">
+        <ul className="nav-icons-container">
           <Link to="/">
-            <button type="button" className="button">
+            <li>
               <IoMdHome className="home-icon" />
-            </button>
+            </li>
           </Link>
           <Link to="/jobs">
-            <button type="button" className="button">
+            <li>
               <BsBriefcaseFill className="case-icon" />
-            </button>
+            </li>
           </Link>
-
-          <button type="button" className="button" onClick={onClickLogout}>
-            <FiLogOut className="logout-icon" />
-          </button>
-        </div>
+          <li>
+            <FiLogOut className="logout-icon" onClick={onClickLogout} />
+          </li>
+        </ul>
       </nav>
       <nav className="nav-container-desktop-view">
         <Link to="/">
-          <img
-            alt="website-logo"
-            className="nav-logo"
-            src="https://assets.ccbp.in/frontend/react-js/logo-img.png"
-          />
+          <li>
+            <img
+              alt="website-logo"
+              className="nav-logo"
+              src="https://assets.ccbp.in/frontend/react-js/logo-img.png"
+            />
+          </li>
         </Link>
 
-        <div className="nav-icons-container">
+        <ul className="nav-icons-container">
           <Link to="/">
-            <button type="button" className="button">
-              Home
-            </button>
+            <li>Home</li>
           </Link>
           <Link to="/jobs">
-            <button type="button" className="button">
-              Jobs
-            </button>
+            <li>Jobs</li>
           </Link>
-        </div>
-        <button type="button" className="logout-button" onClick={onClickLogout}>
-          Logout
-        </button>
+        </ul>
+        <li>
+          <button
+            type="button"
+            className="logout-button"
+            onClick={onClickLogout}
+          >
+            Logout
+          </button>
+        </li>
       </nav>
     </>
   )

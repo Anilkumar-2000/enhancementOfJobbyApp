@@ -80,10 +80,6 @@
 }
 
 @media screen and (max-width: 768px) {
-  .home-page-desktop-view {
-    display: none;
-  }
-
   .home-page-mobile-view {
     background-image: url('https://assets.ccbp.in/frontend/react-js/home-sm-bg.png');
     background-size: cover;
@@ -155,7 +151,7 @@
     line-height: 2;
   }
 
-  .find-jobs-button {
+  .fancy-button {
     background-color: #6200ea;
     color: white;
     border-radius: 5px;

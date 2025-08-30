@@ -50,26 +50,13 @@ class Profile extends Component {
 
   renderSuccessView = () => {
     const {profileData} = this.state
+    const {name, profileImageUrl, shortBio} = profileData
     return (
       <>
-        <div className="profile-bg-container-mobile-view">
-          <img
-            alt="profile"
-            className="profile-image"
-            src={profileData.profileImageUrl}
-          />
-          <h1 className="profile-name">{profileData.name}</h1>
-          <p className="profile-bio">{profileData.shortBio}</p>
-        </div>
-
-        <div className="profile-bg-container-desktop-view">
-          <img
-            alt="profile"
-            className="profile-image"
-            src={profileData.profileImageUrl}
-          />
-          <h1 className="profile-name">{profileData.name}</h1>
-          <p className="profile-bio">{profileData.shortBio}</p>
+        <div className="profile-bg-container">
+          <img alt="profile" className="profile-image" src={profileImageUrl} />
+          <h1 className="profile-name">{name}</h1>
+          <p className="profile-bio">{shortBio}</p>
         </div>
       </>
     )

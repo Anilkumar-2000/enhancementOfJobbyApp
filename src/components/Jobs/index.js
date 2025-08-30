@@ -19,9 +19,10 @@ class Jobs extends Component {
   state = {
     apiStatus: apiConstants.initial,
     searchInput: '',
-    jobsData: [],
+    jobsList: [],
     salaryRange: '',
     empTypeList: [],
+    selectedLocations: [],
   }
 
   componentDidMount() {
@@ -30,9 +31,10 @@ class Jobs extends Component {
 
   getJobsData = async () => {
     const {searchInput, salaryRange, empTypeList} = this.state
+    const empTypesList = empTypeList.join(',')
     this.setState({apiStatus: apiConstants.inProgress})
     const jwtToken = Cookies.get('jwt_token')
-    const apiUrl = `https://apis.ccbp.in/jobs/?search=${searchInput}&minimum_package=${salaryRange}&employment_type=${empTypeList}`
+    const apiUrl = `https://apis.ccbp.in/jobs/?search=${searchInput}&minimum_package=${salaryRange}&employment_type=${empTypesList}`
     const options = {
       method: 'GET',
       headers: {
@@ -45,7 +47,7 @@ class Jobs extends Component {
     if (response.ok === true) {
       const formattedData = data.jobs.map(each => ({
         companyLogoUrl: each.company_logo_url,
-        employementType: each.employment_type,
+        employmentType: each.employment_type,
         jobDescription: each.job_description,
         location: each.location,
         packagePerAnnum: each.package_per_annum,
@@ -54,18 +56,18 @@ class Jobs extends Component {
         id: each.id,
       }))
 
-      this.setState({jobsData: formattedData, apiStatus: apiConstants.success})
+      this.setState({jobsList: formattedData, apiStatus: apiConstants.success})
     } else {
       this.setState({apiStatus: apiConstants.failure})
     }
   }
 
   renderSuccessView = () => {
-    const {jobsData} = this.state
-    const isShowEmptyView = jobsData.length === 0
+    const {filteredJobsList, jobsList} = this.state
+    const isShowEmptyView = filteredJobsList.length > 0
     return (
       <>
-        {isShowEmptyView ? (
+        {isShowEmptyView ?  (
           <div className="no-jobs-container">
             <img
               alt="no jobs"
@@ -79,7 +81,7 @@ class Jobs extends Component {
           </div>
         ) : (
           <ul className="jobs-render-list-container">
-            {jobsData.map(each => (
+            {filteredJobsList.map(each => (
               <JobCard jobCardDetails={each} key={each.id} />
             ))}
           </ul>
@@ -158,8 +160,41 @@ class Jobs extends Component {
     }
   }
 
+  onClickToSelectLocation = (locationId) => {
+    const {selectedLocations} = this.state 
+
+    let updatedList = selectedLocations 
+
+    if (selectedLocations.includes(locationId)){
+      updatedList = selectedLocations.filter(eachLocation => eachLocation !== locationId)
+    }else {
+      updatedList = [...updatedList, locationId]
+    }
+    
+    this.setState({selectedLocations: updatedList}, this.filteredJobsByLocation)
+    console.log(updatedList)
+
+  }
+ 
+  filteredJobsByLocation = () => {
+     const {selectedLocations, jobsList} = this.state
+
+     if (selectedLocations.length === 0){
+      this.setState({filteredJobsList: jobsList})
+      return 
+     }
+    
+     const filteredJobs = jobsData.filter(job => selectedLocations.includes(job.location.toUpperCase()))
+     
+     this.setState({filteredJobsList: filteredJobs})
+
+
+  }
+
+
+
   render() {
-    const {searchInput} = this.state
+    const {searchInput, selectedLocations} = this.state
 
     return (
       <>
@@ -184,11 +219,15 @@ class Jobs extends Component {
                 <FiSearch className="search-icon" />
               </button>
             </div>
-            <Profile />
-            <FilterGroups
-              onClickToSelectSalary={this.onClickToSelectSalary}
-              onClickToSelectEmpType={this.onClickToSelectEmpType}
-            />
+            <div className="side-bar-container">
+              <Profile />
+              <FilterGroups
+                onClickToSelectSalary={this.onClickToSelectSalary}
+                onClickToSelectEmpType={this.onClickToSelectEmpType}
+                onClickToSelectLocation={this.onClickToSelectLocation}
+                selectedLocations={selectedLocations}
+              />
+            </div>
           </div>
           <div className="search-input-and-job-card-container">
             <div className="search-input-container">

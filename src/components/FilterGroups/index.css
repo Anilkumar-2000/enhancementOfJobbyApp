@@ -1,0 +1,12 @@
+.filters-title {
+  font-size: 20px;
+  font-weight: 500;
+  text-decoration: underline;
+  color: #6200ea;
+}
+
+@media (max-width: 768px) {
+  .filters-title {
+    font-size: 16px;
+  }
+}

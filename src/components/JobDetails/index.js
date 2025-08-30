@@ -3,6 +3,7 @@ import Cookies from 'js-cookie'
 import {FaStar} from 'react-icons/fa'
 import {MdLocationOn} from 'react-icons/md'
 import {BsFillBriefcaseFill} from 'react-icons/bs'
+import {FiExternalLink} from 'react-icons/fi'
 import Loader from 'react-loader-spinner'
 import Header from '../Header'
 
@@ -95,20 +96,33 @@ class JobDetails extends Component {
   renderSuccessView = () => {
     const {jobDetailsData, skillsList, similarJobsList, lifeAtCompany} =
       this.state
+
+    const {
+      title,
+      rating,
+      location,
+      employmentType,
+      packagePerAnnum,
+      jobDescription,
+      companyLogoUrl,
+      companyWebsiteUrl,
+    } = jobDetailsData
+
+    const {description, imageUrl} = lifeAtCompany
     return (
       <>
         <div className="job-details-view-container">
           <div className="logo-and-title-container">
             <img
               className="company-logo"
-              alt="company logo"
-              src={jobDetailsData.companyLogoUrl}
+              alt="job details company logo"
+              src={companyLogoUrl}
             />
             <div className="title-and-rating-container">
-              <h1 className="title">{jobDetailsData.title}</h1>
+              <h1 className="title">{title}</h1>
               <div className="rating-icon-and-rating-container">
                 <FaStar className="rating-star-icon" />
-                <p className="rating">{jobDetailsData.rating}</p>
+                <p className="rating">{rating}</p>
               </div>
             </div>
           </div>
@@ -116,18 +130,26 @@ class JobDetails extends Component {
           <div className="location-emp-type-and-package-container">
             <div className="location-container">
               <MdLocationOn className="location-icon" />
-              <p className="location-text">{jobDetailsData.location}</p>
+              <p className="location-text">{location}</p>
             </div>
             <div className="location-container">
               <BsFillBriefcaseFill className="location-icon" />
-              <p className="location-text">{jobDetailsData.employmentType}</p>
+              <p className="location-text">{employmentType}</p>
             </div>
             <div className="location-container">
-              <p className="location-text">{jobDetailsData.packagePerAnnum}</p>
+              <p className="location-text">{packagePerAnnum}</p>
             </div>
           </div>
-          <h1 className="description-title">Description</h1>
-          <p className="description-text">{jobDetailsData.jobDescription}</p>
+          <div className="description-title-and-visit-url">
+            <h1 className="description-title">Description</h1>
+            <div className="link-container">
+              <a href={companyWebsiteUrl} target="_" className="visit-text">
+                Visit
+              </a>
+              <FiExternalLink className="url-link-style" />
+            </div>
+          </div>
+          <p className="description-text">{jobDescription}</p>
           <h1 className="skills-heading">Skills</h1>
           <ul className="skills-list-container">
             {skillsList.map(each => (
@@ -143,13 +165,11 @@ class JobDetails extends Component {
           </ul>
           <h1 className="life-at-company-heading">Life at Company</h1>
           <div className="life-at-company-description-and-image-container">
-            <p className="life-at-company-description">
-              {jobDetailsData.description}
-            </p>
+            <p className="life-at-company-description">{description}</p>
             <img
               alt="life at company"
               className="life-at-company-img"
-              src={jobDetailsData.imageUrl}
+              src={imageUrl}
             />
           </div>
         </div>
@@ -163,31 +183,29 @@ class JobDetails extends Component {
                   <img
                     alt="similar job company logo"
                     className="company-logo"
-                    src={jobDetailsData.companyLogoUrl}
+                    src={each.companyLogoUrl}
                   />
                   <div className="title-and-rating-container">
-                    <h1 className="title">{jobDetailsData.title}</h1>
+                    <h1 className="title">{each.title}</h1>
                     <div className="rating-icon-and-rating-container">
                       <FaStar className="rating-star-icon" />
-                      <p className="rating">{jobDetailsData.rating}</p>
+                      <p className="rating">{each.rating}</p>
                     </div>
                   </div>
                 </div>
                 <h1 className="similar-description-title">Description</h1>
                 <p className="similar-description-text">
-                  {jobDetailsData.jobDescription}
+                  {each.jobDescription}
                 </p>
                 <div className="similar-location-emp-type-and-package-container">
                   <div className="similar-location-container">
                     <MdLocationOn className="location-icon" />
-                    <p className="similar-location-text">
-                      {jobDetailsData.location}
-                    </p>
+                    <p className="similar-location-text">{each.location}</p>
                   </div>
                   <div className="similar-location-container">
                     <BsFillBriefcaseFill className="location-icon" />
                     <p className="similar-location-text">
-                      {jobDetailsData.employmentType}
+                      {each.employmentType}
                     </p>
                   </div>
                 </div>
@@ -200,7 +218,7 @@ class JobDetails extends Component {
   }
 
   renderLoaderView = () => (
-    <div className="loader-container">
+    <div data-testid="loader" className="loader-container">
       <Loader type="ThreeDots" height={60} width={60} color="#4f46e5" />
     </div>
   )
